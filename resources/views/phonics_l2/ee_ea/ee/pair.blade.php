@@ -6,21 +6,21 @@
 
     $returnURL = '/phonics_l2/ee_ea/ee';
     $doneURL = '/phonics_l2/ee_ea/ee';
-    $cheerAudio = 'assets/audio/phonics_audio-2/common/cheering.m4a';
+    $cheerAudio = 'assets/audio/phonics_audio-2/common/cheeing.mp3';
 
     $questions = [
         // ── Question 1 ──────────────────────────────
         [
             'reference' => [
                 'image' => 'assets/images/phonics_l2/eea/bee.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.mp3',
                 'word' => 'b', 
                 'highlight' => 'ee', 
             ],
 
             'answer' => [
-                'image' => 'assets/images/phonwics_l2/eea/see.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/see.m4a',
+                'image' => 'assets/images/phonics_l2/eea/see.png',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/see.mp3',
                 'word' => 's',
                 'highlight' => 'ee',
             ],
@@ -28,37 +28,37 @@
             'options' => [
                 [
                     'image' => 'assets/images/phonics_l2/ayue/spray.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/spray.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/spray.mp3',
                     'isCorrect' => true,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/eea/see.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/see.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/see.mp3',
                     'isCorrect' => false,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/utrev/cut.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ut_rev/cut.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ut_rev/cut.mp3',
                     'isCorrect' => false,
                 ],
             ],
 
-            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.m4a',
-            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/see.m4a',
+            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.mp3',
+            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/pp-see.mp3',
         ],
         
         // ── Question 2 ──────────────────────────────
         [
             'reference' => [
                 'image' => 'assets/images/phonics_l2/eea/bee.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.mp3',
                 'word' => 'b', 
                 'highlight' => 'ee', 
             ],
 
             'answer' => [
                 'image' => 'assets/images/phonics_l2/eea/three.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/three.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/three.mp3',
                 'word' => 'thr',
                 'highlight' => 'ee',
             ],
@@ -66,37 +66,37 @@
             'options' => [
                 [
                     'image' => 'assets/images/phonics_l2/aman/jam.png',
-                    'audio' => 'assets/audio/phonics_audio-2/am_an/jam.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/am_an/jam.mp3',
                     'isCorrect' => false,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/eea/three.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/three.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/three.mp3',
                     'isCorrect' => false,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/ayue/sway.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/sway.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/sway.mp3',
                     'isCorrect' => true,
                 ],
             ],
 
-            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.m4a',
-            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/three.m4a',
+            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.mp3',
+            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/pp-three.mp3',
         ],
         
         // ── Question 3 ──────────────────────────────
         [
             'reference' => [
                 'image' => 'assets/images/phonics_l2/eea/bee.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.mp3',
                 'word' => 'b', 
                 'highlight' => 'ee', 
             ],
 
             'answer' => [
                 'image' => 'assets/images/phonics_l2/eea/tree.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/tree.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/tree.mp3',
                 'word' => 'tr',
                 'highlight' => 'ee',
             ],
@@ -104,37 +104,37 @@
             'options' => [
                 [
                     'image' => 'assets/images/phonics_l2/eea/tree.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/tree.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/tree.mp3',
                     'isCorrect' => true,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/ayue/clay.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/clay.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/clay.mp3',
                     'isCorrect' => false,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/drgr/drip.png',
-                    'audio' => 'assets/audio/phonics_audio-2/dr_gr/drip.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/dr_gr/drip.mp3',
                     'isCorrect' => false,
                 ],
             ],
 
-            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.m4a',
-            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/tree.m4a',
+            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.mp3',
+            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/pp-tree.mp3',
         ],
         
         // ── Question 4 ──────────────────────────────
         [
             'reference' => [
                 'image' => 'assets/images/phonics_l2/eea/bee.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/bee.mp3',
                 'word' => 'b', 
                 'highlight' => 'ee', 
             ],
 
             'answer' => [
                 'image' => 'assets/images/phonics_l2/eea/peel.png',
-                'audio' => 'assets/audio/phonics_audio-2/ee_ea/peel.m4a',
+                'audio' => 'assets/audio/phonics_audio-2/ee_ea/peel.mp3',
                 'word' => 'p',
                 'highlight' => 'ee',
             ],
@@ -142,23 +142,23 @@
             'options' => [
                 [
                     'image' => 'assets/images/phonics_l2/ayue/spray.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/spray.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/spray.mp3',
                     'isCorrect' => false,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/ayue/tray.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/tray.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ay_ue/tray.mp3',
                     'isCorrect' => false,
                 ],
                 [
                     'image' => 'assets/images/phonics_l2/eea/peel.png',
-                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/peel.m4a',
+                    'audio' => 'assets/audio/phonics_audio-2/ee_ea/peel.mp3',
                     'isCorrect' => true,
                 ],
             ],
 
-            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.m4a',
-            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/peel.m4a',
+            'slideAudio' => 'assets/audio/phonics_audio-2/ee_ea/match-ee.mp3',
+            'answerAudio' => 'assets/audio/phonics_audio-2/ee_ea/pp-peel.mp3',
         ],
    
 
@@ -208,10 +208,10 @@
 @section('content')
 
     {{-- ========== SLIDE 1: INTRO ========== --}}
-    <div class="phonics-panel" data-audio="{{ asset('assets/audio/phonics_audio-2/bl_pl/letsplay.mp3') }}">
+    <div class="phonics-panel" data-audio="{{ asset('assets/audio/phonics_audio-2/common/pick-pair.mp3') }}">
         <h2 class="top-title stroke">Pick a Pair</h2>
         <div class="flex justify-center items-center">
-            <img src="{{ asset('assets/images/phonics_l2/global/common/play.png') }}" class="w-[30vw] h-[20vw]" />
+            <img src="{{ asset('assets/images/phonics_l2/global/common/pair.png') }}" class="w-[30vw] h-[20vw]" />
             <img src="{{ asset('assets/images/phonicsl1/global/bear.png') }}" class="h-[25vw]" />
         </div>
         <p class="p-note">Tips: To find out how to use this activity <a class="c-btn info-btn1">Click here</a>.</p>
@@ -252,11 +252,9 @@
 
             {{-- Title with reference image --}}
             <div class="flex items-end panel-div">
-                <h2 class="panel-title">Find the picture that has the same initial blend as</h2>
+                <h2 class="panel-title">Find the picture that rhymes with         </h2>
                 <img src="{{ asset($q['reference']['image']) }}" class="w-[6vw]" />
-                <button class="w-[3vw] sound-btn" data-audio="{{ asset($q['reference']['audio']) }}">
-                    <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
-                </button>
+             
             </div>
 
             {{-- Two paper boxes --}}
@@ -297,7 +295,7 @@
 
             {{-- Title --}}
             <div class="flex items-end panel-div">
-                <h2 class="panel-title">Find the picture that has the same initial blend as</h2>
+                <h2 class="panel-title">Find the picture that rhymes with         </h2>
                 <img src="{{ asset($q['reference']['image']) }}" class="w-[6vw]" />
             </div>
 
