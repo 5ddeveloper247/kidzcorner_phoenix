@@ -107,7 +107,11 @@
 
     {{-- Panel 2 --}}
     <div class="phonics-panel flex flex-col justify-center w-full gap-[2vw] items-center">
-        <div class="flex items-end">
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - flush.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
             <h2 class="panel-title">Find the word that rhymes with</h2>
             <img src="{{ asset('assets/images/phonics_l2/lrw5/flush.png') }}" class="h-[4vw]" />
             <span class="panel-title">.</span>
@@ -139,8 +143,12 @@
 
     {{-- Panel 3 --}}
     <div class="phonics-panel flex flex-col justify-start w-full h-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of happy</h2>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - flush2.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
             <img src="{{ asset('assets/images/phonics_l2/lrw5/flush.png') }}" class="h-[4vw]" />
             <span class="panel-title">.</span>
         </div>
@@ -165,16 +173,20 @@
     {{-- ======================================= --}}
     {{-- Panel --}}
     <div class="phonics-panel flex flex-col justify-center w-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of thin</h2>
-            <img src="{{ asset('assets/images/phonics_l2/idin/thin.png') }}" class="h-[4vw]" />
-            <span class="panel-title">?</span>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - skip.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
+            <img src="{{ asset('assets/images/phonics_l2/lrw5/skip.png') }}" class="h-[4vw]" />
+            <span class="panel-title">.</span>
         </div>
 
         <div class="flex justify-around items-center w-full">
 
             <div class="box">
-                <img src="{{ asset('assets/images/phonics_l2/idin/thin.png') }}" class="h-[5vw]" />
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/skip.png') }}" class="h-[5vw]" />
 
             </div>
             <div class="box">
@@ -184,35 +196,42 @@
 
         <div class="flex justify-around items-end w-full">
             <div>
-                <img src="{{ asset('assets/images/phonics_l2/igip/big.png') }}" class="w-[10vw]" />
-                <div class="rectangle">big</div>
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/skates.png') }}" class="h-[10vw]" />
+                <div class="rectangle">Skate</div>
             </div>
 
             <div class="flex flex-col items-center ">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/fat.png') }}" class="h-[10vw]" />
-                <div class="rectangle">fat</div>
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/trip.png') }}" class="h-[10vw]" />
+                <div class="rectangle">trip</div>
             </div>
         </div>
     </div>
 
     {{-- Panel --}}
     <div class="phonics-panel flex flex-col justify-start w-full h-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of thin</h2>
-            <img src="{{ asset('assets/images/phonics_l2/idin/thin.png') }}" class="h-[4vw]" />
-            <span class="panel-title">?</span>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - skip2.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
+            <img src="{{ asset('assets/images/phonics_l2/lrw5/skip.png') }}" class="h-[4vw]" />
+            <span class="panel-title">.</span>
         </div>
 
         <div class="flex justify-around items-center w-full">
-
-            <div class="box flex-col">
-                <img src="{{ asset('assets/images/phonics_l2/idin/thin.png') }}" class="h-[5vw]" />
-                <h2>thin</h2>
+            <div>
+                <div class="box flex-col">
+                    <img src="{{ asset('assets/images/phonics_l2/lrw5/skip.png') }}" class="h-[8vw]" />
+                </div>
+                <h2 class="panel-title">skip</h2>
             </div>
-            <div class="box flex-col">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/fat.png') }}" class="h-[5vw]" />
-                <h2>fat</h2>
 
+            <div>
+                <div class="box flex-col">
+                    <img src="{{ asset('assets/images/phonics_l2/lrw5/trip.png') }}" class="w-[8vw]" />
+                </div>
+                <h2 class="panel-title">trip</h2>
             </div>
         </div>
     </div>
@@ -220,16 +239,20 @@
     {{-- ======================================= --}}
     {{-- Panel --}}
     <div class="phonics-panel flex flex-col justify-center w-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of stand</h2>
-            <img src="{{ asset('assets/images/phonics_l2/lrw5/stand.png') }}" class="h-[4vw]" />
-            <span class="panel-title">?</span>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - drive.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
+            <img src="{{ asset('assets/images/phonics_l2/lrw5/drive.png') }}" class="h-[4vw]" />
+            <span class="panel-title">.</span>
         </div>
 
         <div class="flex justify-around items-center w-full">
 
             <div class="box">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/stand.png') }}" class="h-[5vw]" />
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/drive.png') }}" class="h-[5vw]" />
 
             </div>
             <div class="box">
@@ -238,36 +261,43 @@
         </div>
 
         <div class="flex justify-around items-end w-full">
-            <div>
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/sit.png') }}" class="h-[10vw]" />
-                <div class="rectangle">sit</div>
+            <div class="flex flex-col items-center">
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/dive.png') }}" class="h-[7vw]" />
+                <div class="rectangle">Dive</div>
             </div>
 
             <div class="flex flex-col items-center ">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/angry.png') }}" class="h-[10vw]" />
-                <div class="rectangle">angry</div>
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/drum.png') }}" class="h-[10vw]" />
+                <div class="rectangle">Drum</div>
             </div>
         </div>
     </div>
 
     {{-- Panel --}}
     <div class="phonics-panel flex flex-col justify-start w-full h-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of stand</h2>
-            <img src="{{ asset('assets/images/phonics_l2/lrw5/stand.png') }}" class="h-[4vw]" />
-            <span class="panel-title">?</span>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - drive2.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
+            <img src="{{ asset('assets/images/phonics_l2/lrw5/drive.png') }}" class="h-[4vw]" />
+            <span class="panel-title">.</span>
         </div>
 
         <div class="flex justify-around items-center w-full">
-
-            <div class="box flex-col">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/stand.png') }}" class="h-[5vw]" />
-                <h2>stand</h2>
+            <div>
+                <div class="box flex-col items-center">
+                    <img src="{{ asset('assets/images/phonics_l2/lrw5/drive.png') }}" class="h-[8vw]" />
+                </div>
+                <h2 class="panel-title">drive</h2>
             </div>
-            <div class="box flex-col">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/sit.png') }}" class="h-[5vw]" />
-                <h2>sit</h2>
 
+            <div>
+                <div class="box flex-col">
+                    <img src="{{ asset('assets/images/phonics_l2/lrw5/dive.png') }}" class="w-[5vw]" />
+                </div>
+                <h2 class="panel-title">dive</h2>
             </div>
         </div>
     </div>
@@ -275,16 +305,20 @@
     {{-- ======================================= --}}
     {{-- Panel --}}
     <div class="phonics-panel flex flex-col justify-center w-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of cold</h2>
-            <img src="{{ asset('assets/images/phonics_l2/lrw5/cold.png') }}" class="h-[4vw]" />
-            <span class="panel-title">?</span>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - hatch.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
+            <img src="{{ asset('assets/images/phonics_l2/lrw5/hatch.png') }}" class="h-[4vw]" />
+            <span class="panel-title">.</span>
         </div>
 
         <div class="flex justify-around items-center w-full">
 
             <div class="box">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/cold.png') }}" class="h-[5vw]" />
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/hatch.png') }}" class="h-[5vw]" />
 
             </div>
             <div class="box">
@@ -294,35 +328,42 @@
 
         <div class="flex justify-around items-end w-full">
             <div>
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/sit.png') }}" class="h-[10vw]" />
-                <div class="rectangle">sit</div>
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/thread.png') }}" class="h-[7vw]" />
+                <div class="rectangle">thread</div>
             </div>
 
             <div class="flex flex-col items-center ">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/hot.png') }}" class="h-[10vw]" />
-                <div class="rectangle">hot</div>
+                <img src="{{ asset('assets/images/phonics_l2/lrw5/catch.png') }}" class="h-[10vw]" />
+                <div class="rectangle">catch</div>
             </div>
         </div>
     </div>
 
     {{-- Panel --}}
     <div class="phonics-panel flex flex-col justify-start w-full h-full gap-[2vw] items-center">
-        <div class="flex items-end">
-            <h2 class="panel-title">Which word is the antonym of cold</h2>
-            <img src="{{ asset('assets/images/phonics_l2/lrw5/cold.png') }}" class="h-[4vw]" />
-            <span class="panel-title">?</span>
+        <div class="flex items-end gap-[0.3vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton"
+                data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/R - hatch2.mp3') }}" aria-label="Play audio">
+                <img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" />
+            </button>
+            <h2 class="panel-title">Find the word that rhymes with</h2>
+            <img src="{{ asset('assets/images/phonics_l2/lrw5/hatch.png') }}" class="h-[4vw]" />
+            <span class="panel-title">.</span>
         </div>
 
         <div class="flex justify-around items-center w-full">
-
-            <div class="box flex-col">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/cold.png') }}" class="h-[5vw]" />
-                <h2>cold</h2>
+            <div>
+                <div class="box flex-col items-center">
+                    <img src="{{ asset('assets/images/phonics_l2/lrw5/hatch.png') }}" class="h-[8vw]" />
+                </div>
+                <h2 class="panel-title">hatch</h2>
             </div>
-            <div class="box flex-col">
-                <img src="{{ asset('assets/images/phonics_l2/lrw5/hot.png') }}" class="h-[5vw]" />
-                <h2>hot</h2>
 
+            <div>
+                <div class="box flex-col">
+                    <img src="{{ asset('assets/images/phonics_l2/lrw5/catch.png') }}" class="w-[5vw]" />
+                </div>
+                <h2 class="panel-title">catch</h2>
             </div>
         </div>
     </div>

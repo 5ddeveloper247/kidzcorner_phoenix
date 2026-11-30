@@ -238,8 +238,8 @@
             const infoButtons = document.querySelectorAll("[class*='info-btn']");
             const soundButtons = document.querySelectorAll("[id^='soundButton']");
 
-            const returnURL = "{{ url('/phonics_l2/lrw3/synonyms') }}";
-            const doneURL = "{{ url('/phonics_l2/lrw3/synonyms') }}";
+            const returnURL = "{{ url('/phonics_l2/lrw5/pronounciation') }}";
+            const doneURL = "{{ url('/phonics_l2/lrw5/pronounciation') }}";
 
             let currentSlide = 0;
             let currentAudio = null;

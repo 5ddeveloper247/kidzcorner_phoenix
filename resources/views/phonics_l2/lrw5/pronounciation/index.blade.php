@@ -23,19 +23,19 @@
         {{-- Navigations to Inner folders  --}}
         <div id="slide-board" class="grid grid-cols-2 gap-[2vw] mb-[2vw]  text-center justify-content-center">
 
-            <a href="{{ url('/phonics_l2/lrw3/synonyms/synonyms') }}">
+            <a href="{{ url('/phonics_l2/lrw5/pronounciation/synonyms') }}">
                 <img src="{{ asset('assets/images/phonics_l2/lrw3/p1.png') }}" class="mx-auto d-block" />
             </a>
 
-            <a href="{{ url('/phonics_l2/lrw3/synonyms/finding') }}">
+            <a href="{{ url('/phonics_l2/lrw5/pronounciation/finding') }}">
                 <img src="{{ asset('assets/images/phonics_l2/lrw3/p2.png') }}" class="mx-auto d-block" />
             </a>
 
-            <a href="{{ url('/phonics_l2/lrw3/synonyms/where') }}">
+            <a href="{{ url('/phonics_l2/lrw5/pronounciation/where') }}">
                 <img src="{{ asset('assets/images/phonics_l2/lrw3/p3.png') }}" class="mx-auto d-block" />
             </a>
 
-            <a href="{{ url('/phonics_l2/lrw3/synonyms/fun') }}">
+            <a href="{{ url('/phonics_l2/lrw5/pronounciation/fun') }}">
                 <img src="{{ asset('assets/images/phonics_l2/lrw3/p4.png') }}" class="mx-auto d-block" />
             </a>
 
@@ -46,7 +46,7 @@
 
     <div id="buttons" class="absolute flex flex-row gap-6 z-90">
 
-        <a href="{{ url ('/phonics_l2/lrw3') }}" id="returnButton">
+        <a href="{{ url ('/phonics_l2/lrw5') }}" id="returnButton">
             <img src="{{ asset('assets/images/phonicsl1/global/btns/return-btn.png') }}" />
         </a>
 

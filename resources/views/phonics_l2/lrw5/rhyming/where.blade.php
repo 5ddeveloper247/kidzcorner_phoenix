@@ -31,250 +31,222 @@
 
 @section('content')
     {{-- panel 1 --}}
-    <div class="phonics-panel"  >
+    <div class="phonics-panel"
+        data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/Where are the rhyming words.mp3') }}">
         <div class="relative">
             <img src="{{ asset('assets/images/phonics_l2/global/common/panel-bear.png') }}" class="w-[50vw]" />
             <h2
                 class="absolute top-[38%] left-[27%] -translate-x-1/2 -translate-y-1/2  text-[#A15E0D] text-[4vw] text-center">
-                Where’s the <br>
-                Antonyms?</h2>
+                Where are <br>
+                the Rhyming<br>
+                Words?</h2>
         </div>
         <p class="p-note">Tips: Encourage children to read the sentences.</p>
     </div>
 
 
-    <div class="phonics-panel flex justify-center items-center"
+    <div class="phonics-panel flex justify-center items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - 1.mp3') }}"
         >
 
         <div class="relative w-fit h-fit">
             <img src="{{ asset('assets/images/phonics_l2/global/common/bear-e.png') }}"class="w-[40vw] " />
             <h2
-                class="absolute top-[28%] right-[1%] -translate-x-1/2 -translate-y-1/2  text-[#A15E0D] text-[1.7vw] text-center">
-                Now let’s find the <br> <span class="text-[#70af39]">antonyms</span> in each <br> sentence.</h2>
+                class="absolute top-[28%] right-[-5%] -translate-x-1/2 -translate-y-1/2  text-[#A15E0D] text-[1.7vw] text-center">
+                Now let’s find the <br> <span class="text-[#70af39]">rhyming words</span> in each <br> sentence.</h2>
         </div>
     </div>
 
-    {{-- ============================ --}}
-    {{-- Panel 2 --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- Question panel 1 --}}
 
-        <h2 class="text-[2vw] text-white">Tom climbs up the slope and then slides down.</h2>
-
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w1.png') }}" class="w-[25vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - 2.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - path.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">A sloth walks along a path.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr1.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - bath.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">Meets a fish taking a bath.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr2.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- First answer panel 1 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw]">
-            <span>Tom climbs</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">up</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>the slope and then slides down.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w1.png') }}" class="w-[25vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - path.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">A sloth walks along a <span class="text-[#f7b94a]">path</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr1.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - bath.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">Meets a fish taking a bath.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr2.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- Full answer panel 1 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw]">
-            <span>Tom climbs</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">up</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>the slope and then slides</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">down.</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w1.png') }}" class="w-[25vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - pathbath.mp3') }}" data-slide-audio-next="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - path.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">A sloth walks along a <span class="text-[#f7b94a]">path</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr1.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - bath.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">Meets a fish taking a <span class="text-[#f7b94a]">bath</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr2.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
+    {{-- Question panel 2 --}}
 
-    {{-- =================================== --}}
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
-
-        <h2 class="text-[2vw] text-white">The young boy is sitting next to the old man.</h2>
-
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w2.png') }}" class="w-[25vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - 2.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - fish.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The sloth looks at the fish.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr2.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - dish.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">With tears in his dish.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr3.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- First answer panel 2 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw]">
-            <span>The</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">young</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>is sitting next to the old man.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w2.png') }}" class="w-[25vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - fish.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The sloth looks at the <span class="text-[#f7b94a]">fish</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr2.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - dish.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">With tears in his dish.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr3.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- Full answer panel 2 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw]">
-            <span>The</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">young</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>is sitting next to the old</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">old</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>man.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w2.png') }}" class="w-[25vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - fishdish.mp3') }}" data-slide-audio-next="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - fish.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The sloth looks at the <span class="text-[#f7b94a]">fish</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr2.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - dish.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">With tears in his <span class="text-[#f7b94a]">dish</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr3.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
+    {{-- Question panel 3 --}}
 
-
-    {{-- =================================== --}}
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
-
-        <h2 class="text-[2vw] text-white">The tall giraffe is behind the short tree.</h2>
-
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w3.png') }}" class="h-[20vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - 2.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - oout.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">"My tooth has fallen out!"</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr4.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - pout.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The sloth says with a pout.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr5.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- First answer panel 3 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw]">
-            <span>The</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">tall</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>giraffe is behind the short tree.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w3.png') }}" class="h-[20vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - oout.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">"My tooth has fallen <span class="text-[#f7b94a]">out</span>!"</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr4.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - pout.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The sloth says with a pout.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr5.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- Full answer panel 3 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw] flex-wrap">
-
-            <span>The</span>
-            {{-- skunk --}}
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a] leading-none">tall</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>giraffe is behind the</span>
-
-            {{-- skirt --}}
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a] leading-none">short</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>tree.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w3.png') }}" class="h-[20vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - outpout.mp3') }}" data-slide-audio-next="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - oout.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">"My tooth has fallen <span class="text-[#f7b94a]">out</span>!"</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr4.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - pout.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The sloth says with a <span class="text-[#f7b94a]">pout</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr5.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
+    {{-- Question panel 4 --}}
 
-
-    {{-- =================================== --}}
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
-
-        <h2 class="text-[2vw] text-white">The cat opens the door but the crab shuts it.</h2>
-
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w4.png') }}" class="h-[20vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - 2.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - sloth.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The fish looks at the sloth.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr6.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - cloth.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">And points to his teeth in a cloth.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr7.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    {{-- Panel  --}}
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- First answer panel 4 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw]">
-            <span>The cat</span>
-
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a]">opens</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>the door but the crab shuts it.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w4.png') }}" class="h-[20vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - sloth.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The fish looks at the <span class="text-[#f7b94a]">sloth</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr6.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - cloth.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">And points to his teeth in a cloth.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr7.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
 
-    <div class="phonics-panel flex flex-col justify-between gap-[2vw] items-center"
-         >
-        <h2 class="panel-title">Find the antonyms in the sentence.</h2>
+    {{-- Full answer panel 4 --}}
 
-        <h2 class="text-[2vw] text-white flex items-end gap-[0.3vw] flex-wrap">
-            <span>The cat </span>
-
-            {{-- skunk --}}
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a] leading-none">opens</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>the door but the crab </span>
-
-            {{-- skirt --}}
-            <span class="flex flex-col items-center">
-                <span class="text-[#f7b94a] leading-none">shuts</span>
-                <span class="w-full h-[.2vw] bg-[#f7b94a] mt-[2px]"></span>
-            </span>
-
-            <span>it.</span>
-        </h2>
-        <img src="{{ asset('assets/images/phonics_l2/lrw3/w4.png') }}" class="h-[20vw]" />
+    <div class="phonics-panel flex flex-col justify-between gap-[1vw] items-center" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - slothcloth.mp3') }}" data-slide-audio-next="{{ asset('assets/audio/phonics_audio-2/common/cheering.mp3') }}">
+        <h2 class="panel-title">Find the rhyming words.</h2>
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - sloth.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">The fish looks at the <span class="text-[#f7b94a]">sloth</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr6.png') }}" class="w-[20vw] h-[10vw]" />
+        <div class="flex items-center gap-[1vw]">
+            <button class="w-[3vw] shrink-0" id="soundButton" data-slide-audio="{{ asset('assets/audio/phonics_audio-2/lrw5/WR - cloth.mp3') }}" aria-label="Play audio"><img src="{{ asset('assets/images/phonicsl1/global/btns/sound-btn.png') }}" /></button>
+            <h3 class="text-[1.5vw] text-white">And points to his teeth in a <span class="text-[#f7b94a]">cloth</span>.</h3>
+        </div>
+        <img src="{{ asset('assets/images/phonics_l2/lrw5/wr7.png') }}" class="w-[20vw] h-[10vw]" />
     </div>
-
 
     {{-- =========================================================== --}}
     {{-- All Buttons --}}
@@ -321,8 +293,8 @@
             const infoButtons = document.querySelectorAll("[class*='info-btn']");
             const soundButtons = document.querySelectorAll("[id^='soundButton']");
 
-            const returnURL = "{{ url('/phonics_l2/lrw3/antonyms') }}";
-            const doneURL = "{{ url('/phonics_l2/lrw3/antonyms') }}";
+            const returnURL = "{{ url('/phonics_l2/lrw5/rhyming') }}";
+            const doneURL = "{{ url('/phonics_l2/lrw5/rhyming') }}";
 
             let currentSlide = 0;
             let currentAudio = null;
@@ -378,6 +350,16 @@
                 }
             }
 
+            function playAudioSequence(audioSources, index = 0) {
+                if (index >= audioSources.length) return;
+
+                currentAudio = new Audio(audioSources[index]);
+                currentAudio.addEventListener("ended", () => {
+                    playAudioSequence(audioSources, index + 1);
+                }, { once: true });
+                currentAudio.play().catch(err => console.log('Audio play failed:', err));
+            }
+
             function playSlideAudio(slideIndex) {
                 stopCurrentAudio();
 
@@ -393,8 +375,12 @@
                 }
 
                 if (audioSrc) {
-                    currentAudio = new Audio(audioSrc);
-                    currentAudio.play().catch(err => console.log('Audio play failed:', err));
+                    const audioSources = [audioSrc];
+                    const nextAudioSrc = slide.getAttribute('data-slide-audio-next');
+                    if (nextAudioSrc) {
+                        audioSources.push(nextAudioSrc);
+                    }
+                    playAudioSequence(audioSources);
                 }
             }
 
