@@ -80,14 +80,19 @@
 </head>
 
 <body>
+    {{-- Stoneboard flag: if a page sets $showStoneboard, use it. If not set, show the stoneboard. --}}
+    @php
+        $stoneboard = $showStoneboard ?? true;
+    @endphp
+
     <section class="w-full h-screen relative flex items-center justify-center bg-[#FBF0D0] overflow-hidden">
         <div class="absolute inset-0 bg-no-repeat bg-contain bg-center z-0 {{ isset($showBackground) && $showBackground ? '' : 'hidden' }}"
             style="background-image: url('{{ asset('assets/images/phonicsl1/global/bg.png') }}');">
         </div>
-        </div>
+
         <div id="ajax-section"
-            class="flex items-center  justify-center relative text-center px-[5vw] py-[4vw] h-[43.438vw] w-[74vw] md:bg-cover bg-no-repeat bg-center"
-            style="background-image: url('{{ asset('assets/images/pptimages/stoneboard.png') }}');">
+            class="flex items-center justify-center relative text-center px-[5vw] py-[4vw] h-[43.438vw] w-[74vw] md:bg-cover bg-no-repeat bg-center"
+            @if ($stoneboard) style="background-image: url('{{ asset('assets/images/pptimages/stoneboard.png') }}');" @endif>
             @yield('content')
         </div>
 
@@ -236,8 +241,6 @@
                 }
             });
         });
-
-  
     </script>
 
     @stack('script')
