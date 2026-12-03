@@ -103,20 +103,20 @@
                 src="{{ asset('assets/images/pptimages/bg-leaf-1.png') }}" />
 
             {{-- leaf 2 --}}
-            <img class="absolute top-[-6.5vw] left-[15.5vw] w-[15vw] z-30 transition-opacity cursor-none "
+            <img class="absolute top-[-6.5vw] left-[10vw] w-[15vw] z-30 transition-opacity cursor-none "
                 src="{{ asset('assets/images/pptimages/img.svg') }}" />
 
 
             {{-- leaf 3 --}}
-            <img class="absolute top-0 left-[35vw] w-[10vw] z-30 transition-opacity cursor-none"
+            <img class="absolute top-0 left-[35vw] w-[10vw] z-30 transition-opacity cursor-none hidden"
                 src="{{ asset('assets/images/pptimages/bg-leaf-2.png') }}" />
 
             {{-- leaf 3 --}}
-            <img class="absolute top-[-1vw] left-[60vw] md:w-[13vw] z-30 transition-opacity cursor-none"
+            <img class="absolute top-[-5vw] right-[20vw] md:w-[13vw] z-30 transition-opacity cursor-none"
                 src="{{ asset('assets/images/pptimages/leaf15.png') }}" />
 
             {{-- leaf 4 --}}
-            <img class="absolute top-0 left-[75vw] md:w-[10vw] z-30 transition-opacity cursor-none"
+            <img class="absolute top-0 right-0 md:w-[10vw] z-30 transition-opacity cursor-none"
                 src="{{ asset('assets/images/pptimages/leaf3.png') }}" />
 
             {{-- leaf 5 --}}
@@ -124,7 +124,7 @@
                 src="{{ asset('assets/images/pptimages/leaf7.png') }}" />
 
             {{-- leaf 6 --}}
-            <img class="absolute !bottom-0 left-[35vw] rotate-[180deg] md:w-[13vw] z-30 transition-opacity cursor-none"
+            <img class="absolute !bottom-0 left-[10vw] rotate-[180deg] md:w-[13vw] z-30 transition-opacity cursor-none"
                 src="{{ asset('assets/images/pptimages/leaf15.png') }}" />
 
             {{-- leaf 7 --}}

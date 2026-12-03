@@ -29,12 +29,12 @@
 
         .ptitle {
             color: #f7b94a;
-            font-size: 1.7vw;
+            font-size: 2vw;
         }
 
         .p-title {
             color: #8B582D;
-            font-size: 1.25vw;
+            font-size: 1.5vw;
         }
 
         .panel-ul {
@@ -108,19 +108,19 @@
 
 
     {{-- panel 4 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center space-y-[1vw]">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center space-y-[1vw] mt-[-4vw]">
         <h1 class="panel-title stroke">Candy Cat’s Fishing Adventure</h1>
 
         <h3 class="p-title">Theme: Good Habits 1</h3>
-        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c1.png') }}" class="w-[35vw]" />
+        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c1.png') }}" class="w-[40vw]" />
     </div>
 
 
     {{-- panel 5 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-4vw]">
         <h3 class="p-title">It is a sunny day, Mummy Cat decides to take Candy Cat to the river to <br>
             teach herto fish. Candy is happy that she is going to learn a new skill.</h3>
-        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c2.png') }}" class="w-[35vw]" />
+        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c2.png') }}" class="w-[40vw]" />
 
         <div class="flex items-center justify-between w-full">
             <h3 class="p-title text-left">
@@ -133,10 +133,10 @@
 
 
     {{-- panel 6 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-4vw]">
         <h3 class="p-title">On the way, Candy meets Robbie Rooster and Rosie Rabbit. Candy <br>
             invites them to go fishing but they say they have to finish their work first.</h3>
-        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c3.png') }}" class="w-[35vw]" />
+        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c3.png') }}" class="w-[40vw]" />
 
         <div class="flex items-center justify-around w-full">
             <h3 class="p-title text-left">
@@ -150,7 +150,7 @@
 
 
     {{-- panel 7 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-5vw]">
         <h3 class="p-title">At the river, Candy leamns to fish from her mother. Not long after, Mary <br>
             Mantis comes by. Candy puts down the fishing rod and dances with <br>
             Mary Mantis.</h3>
@@ -169,10 +169,10 @@
 
 
     {{-- panel 8 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-4vw]">
         <h3 class="p-title">Just as Candy is about to sit down after dancing, a dragonfly flies <br>
             around it. Candy then plays with the dragonfly.</h3>
-        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c5.png') }}" class="w-[35vw]" />
+        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c5.png') }}" class="w-[40vw]" />
 
         <div class="flex items-center justify-around w-full">
             <h3 class="p-title text-left">
@@ -185,10 +185,10 @@
 
 
     {{-- panel 9 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-4vw]">
         <h3 class="p-title">Mummy Cat has already caught two fishes when Candy returns. Candy <br>
             wants to catch a big fish like her mother.</h3>
-        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c6.png') }}" class="w-[35vw]" />
+        <img src="{{ asset('assets/images/micet/n2/habit1/class1/c6.png') }}" class="w-[40vw]" />
 
         <div class="flex items-center justify-between w-full">
             <h3 class="p-title text-left">
@@ -202,7 +202,7 @@
 
 
     {{-- panel 10 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-4vw]">
         <h3 class="p-title">Just then, a beautiful butterfly flies by. Candy puts down the fishing rod <br>
             again and starts to chase the butterfly. Candy accidentally falls into the <br>
             river while running.</h3>
@@ -220,7 +220,7 @@
 
 
     {{-- panel 11 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-5vw]">
         <h3 class="p-title">Fortunately, Mama Duck rushes over in time and saves Candy. Mummy <br>
             Cat tells Candy that she has to leam to concentrate and do one thing at <br>
             a time and not do things half-heartedly.</h3>
@@ -237,7 +237,7 @@
 
 
     {{-- panel 12 --}}
-    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-3vw]">
+    <div class="phonics-panel nobg flex flex-col justify-start h-full items-center mt-[-4vw]">
         <h3 class="p-title">Candy decides to concentrate on catching a fish. She does not play <br>
             with the dragonfly or butterfly when they fly by again. Finally, Candy <br>
             manages to catch a big fish!</h3>
