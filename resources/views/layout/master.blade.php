@@ -112,7 +112,7 @@
                 src="{{ asset('assets/images/pptimages/bg-leaf-2.png') }}" />
 
             {{-- leaf 3 --}}
-            <img class="absolute top-[-5vw] right-[20vw] md:w-[13vw] z-30 transition-opacity cursor-none"
+            <img class="absolute !top-[-1vw] !right-[20vw] md:w-[13vw] z-30 transition-opacity cursor-none"
                 src="{{ asset('assets/images/pptimages/leaf15.png') }}" />
 
             {{-- leaf 4 --}}
