@@ -294,6 +294,8 @@
                                             rows="3">{{ old('address') }}</textarea>
                                     </div>
 
+                                    @include('admin.company._access_fields')
+
                                     <div class="col-12">
                                         <button type="submit" class="btn btn-primary px-5" id="submitBtn">
                                             <i class="bx bx-save"></i> Save

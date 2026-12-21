@@ -91,6 +91,8 @@
 
     @stack('scripts')
 
+    @include('partials.expiry-timer')
+
     {{-- <script>
         new PerfectScrollbar('.dashboard-social-list');
         new PerfectScrollbar('.dashboard-top-countries');

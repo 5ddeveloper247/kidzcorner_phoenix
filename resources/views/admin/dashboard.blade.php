@@ -581,6 +581,8 @@
                                                 <th>Country</th>
                                                 <th>Address</th>
                                                 <th>Created</th>
+                                                <th>Expires</th>
+                                                <th>Access</th>
                                                 <th>Actions</th>
                                             </tr>
                                         </thead>

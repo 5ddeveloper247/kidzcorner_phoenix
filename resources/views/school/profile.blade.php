@@ -26,6 +26,41 @@
                 <!-- Alert Container for messages -->
                 <div id="alertContainer"></div>
 
+                @if (session('access_error'))
+                    <div class="alert alert-danger">{{ session('access_error') }}</div>
+                @endif
+
+                @php($__co = Auth::user()->company)
+                @if ($__co)
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="mb-3">My Access</h5>
+                            @if ($__co->expires_at)
+                                <p class="mb-2">
+                                    Access
+                                    {{ $__co->isExpired() ? 'expired on' : 'valid until' }}
+                                    <strong>{{ $__co->expires_at->format('M d, Y H:i') }}</strong>
+                                </p>
+                            @endif
+                            @if ($__co->isExpired())
+                                <div class="alert alert-warning">Your access has expired. Please contact the administrator to renew it.</div>
+                            @endif
+                            <div class="d-flex flex-wrap gap-2">
+                                @forelse (config('sections') as $key => $section)
+                                    @if ($__co->hasSection($key) && !$__co->isExpired())
+                                        <a href="{{ url($section['url']) }}" class="btn btn-primary">{{ $section['label'] }}</a>
+                                    @else
+                                        <button type="button" class="btn btn-outline-secondary" disabled>
+                                            <i class="bx bx-lock"></i> {{ $section['label'] }}
+                                        </button>
+                                    @endif
+                                @empty
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
                 <div class="user-profile-page">
                     <div class="card radius-15">
                         <div class="card-body">

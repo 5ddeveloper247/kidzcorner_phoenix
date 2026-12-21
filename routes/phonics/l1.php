@@ -3,7 +3,7 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::middleware(['auth', 'role:1,2'])->group(function () {
+Route::middleware(['auth', 'role:1,2', 'section:phonics_l1'])->group(function () {
 
     Route::get('/phonics/l1', function () {
         return view('phonics_l1.index');

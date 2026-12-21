@@ -122,6 +122,8 @@
                                         <textarea class="form-control" name="address" id="address" placeholder="Enter complete address (optional)" rows="3">{{ old('address', $school->address) }}</textarea>
                                     </div>
 
+                                    @include('admin.company._access_fields', ['school' => $school])
+
                                     <div class="col-12">
                                         <button type="submit" class="btn btn-warning px-5" id="updateBtn">
                                             <i class="bx bx-save"></i> Update School

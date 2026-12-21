@@ -124,7 +124,7 @@ Route::get('/debug-routes', function () {
 });
 
 
-Route::middleware(['auth', 'role:1,2'])->group(function () {
+Route::middleware(['auth', 'role:1,2', 'section:isteam'])->group(function () {
 
     // iSTEAM
     Route::get('/ISTEAM',function(){

@@ -54,7 +54,12 @@ class AdminController extends Controller
                 'country'           => 'required|string|max:100',
                 'address'           => 'nullable|string|max:500',
                 'logo'              => 'nullable|image|mimes:jpeg,jpg,png,gif|max:2048', // 2MB max
+                'expires_at'        => 'required|date|after:now',
+                'sections'          => 'nullable|array',
+                'sections.*'        => 'in:' . implode(',', array_keys(config('sections', []))),
             ], [
+                'expires_at.required'   => 'Please set an access expiry date.',
+                'expires_at.after'      => 'The expiry date must be in the future.',
                 'name.required'         => 'The school name is required.',
                 'name.min'              => 'The school name must be at least 2 characters.',
                 'name.max'              => 'The school name may not be greater than 255 characters.',
@@ -92,6 +97,8 @@ class AdminController extends Controller
                 'country'  => $validatedData['country'],
                 'address'  => $validatedData['address'],
                 'logo'     => $logoPath,
+                'expires_at'       => Carbon::parse($validatedData['expires_at']),
+                'allowed_sections' => array_values($validatedData['sections'] ?? []),
             ]);
 
             // Create user record with company_id and role
@@ -181,7 +188,7 @@ class AdminController extends Controller
 
     public function getSchoolsDataTable(Request $request)
     {
-        $schools = Company::select(['id', 'name', 'email', 'phone', 'country', 'address', 'logo', 'created_at']);
+        $schools = Company::select(['id', 'name', 'email', 'phone', 'country', 'address', 'logo', 'created_at', 'expires_at', 'allowed_sections']);
 
         // Apply filters
         if ($request->filled('country')) {
@@ -202,6 +209,23 @@ class AdminController extends Controller
             ->addIndexColumn()
             ->editColumn('created_at', function ($row) {
                 return Carbon::parse($row->created_at)->format('M d, Y');
+            })
+            ->editColumn('expires_at', function ($row) {
+                if (!$row->expires_at) {
+                    return '<span class="badge bg-secondary">No expiry</span>';
+                }
+                $badge = $row->expires_at->isPast() ? 'bg-danger' : 'bg-success';
+                $text = $row->expires_at->isPast() ? 'Expired ' : '';
+                return '<span class="badge ' . $badge . '">' . $text . $row->expires_at->format('M d, Y H:i') . '</span>';
+            })
+            ->addColumn('sections', function ($row) {
+                $granted = array_intersect_key(config('sections', []), array_flip($row->allowed_sections ?? []));
+                if (empty($granted)) {
+                    return '<span class="text-muted">None</span>';
+                }
+                return collect($granted)->map(function ($s) {
+                    return '<span class="badge bg-info text-dark me-1">' . e($s['label']) . '</span>';
+                })->implode('');
             })
             ->editColumn('name', function ($row) {
                 $logoHtml = '';
@@ -242,7 +266,7 @@ class AdminController extends Controller
 
                 return '<div class="action-buttons">' . $editBtn . ' ' . $changePasswordBtn . ' ' . $deleteBtn . '</div>';
             })
-            ->rawColumns(['action', 'address', 'email', 'phone', 'name'])
+            ->rawColumns(['action', 'address', 'email', 'phone', 'name', 'expires_at', 'sections'])
             ->make(true);
     }
 
@@ -286,6 +310,11 @@ class AdminController extends Controller
                 'country'   => 'required|string|max:100',
                 'address'   => 'nullable|string|max:500',
                 'logo'      => 'nullable|image|mimes:jpeg,jpg,png,gif|max:2048',
+                'expires_at' => 'required|date',
+                'sections'   => 'nullable|array',
+                'sections.*' => 'in:' . implode(',', array_keys(config('sections', []))),
+            ], [
+                'expires_at.required' => 'Please set an access expiry date.',
             ]);
 
             // Handle logo upload
@@ -309,6 +338,8 @@ class AdminController extends Controller
                 'country' => $validatedData['country'],
                 'address' => $validatedData['address'],
                 'logo' => $logoPath,
+                'expires_at' => Carbon::parse($validatedData['expires_at']),
+                'allowed_sections' => array_values($validatedData['sections'] ?? []),
             ]);
 
             // Update corresponding user record

@@ -44,6 +44,8 @@ function initializeSchoolsListing() {
             { data: 'country', name: 'country', width: '10%' },
             { data: 'address', name: 'address', width: '15%', orderable: false },
             { data: 'created_at', name: 'created_at', width: '10%' },
+            { data: 'expires_at', name: 'expires_at', width: '10%' },
+            { data: 'sections', name: 'sections', width: '12%', orderable: false, searchable: false },
             { data: 'action', name: 'action', orderable: false, searchable: false, width: '20%' }
         ],
         order: [[0, 'desc']],
