@@ -226,7 +226,7 @@
             if (exitYes) {
                 exitYes.addEventListener("click", (e) => {
                     e.preventDefault();
-                    window.location.href = "{{ Auth::user()?->role_id == 2 ? route('school.profile') : route('admin.dashboard') }}";
+                    window.location.href = "{{ Auth::user()?->role_id == 2 ? route('school.dashboard') : route('admin.dashboard') }}";
                 });
             }
 

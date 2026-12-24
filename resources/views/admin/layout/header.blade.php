@@ -308,8 +308,8 @@
                         data-bs-toggle="dropdown">
                         <div class="d-flex user-box align-items-center">
                             <div class="user-info">
-                                <p class="user-name mb-0">Jessica Doe</p>
-                                <p class="designattion mb-0">Available</p>
+                                <p class="user-name mb-0">{{ Auth::user()?->displayName() ?? 'Guest' }}</p>
+                                <p class="designattion mb-0">{{ Auth::user()?->displayRole() }}</p>
                             </div>
 
                             @auth
@@ -335,11 +335,11 @@
                         </div>
                     </a>
                     <div class="dropdown-menu dropdown-menu-end">
-                        <a class="dropdown-item" href="javascript:;"><i
+                        <a class="dropdown-item" href="{{ Auth::user()->role_id == 2 ? route('school.profile') : 'javascript:;' }}"><i
                                 class="bx bx-user"></i><span>Profile</span></a>
                         <a class="dropdown-item" href="javascript:;"><i
                                 class="bx bx-cog"></i><span>Settings</span></a>
-                        <a class="dropdown-item" href="javascript:;"><i
+                        <a class="dropdown-item" href="{{ Auth::user()->role_id == 1 ? route('admin.dashboard') : route('school.dashboard') }}"><i
                                 class="bx bx-tachometer"></i><span>Dashboard</span></a>
                         <a class="dropdown-item" href="javascript:;"><i
                                 class="bx bx-wallet"></i><span>Earnings</span></a>

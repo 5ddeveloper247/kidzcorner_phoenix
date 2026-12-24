@@ -31,7 +31,7 @@ class AdminController extends Controller
     public function showEditSchoolForm($id)
     {
         try {
-            $school = Company::findOrFail($id);
+            $school = Company::with('licenses')->findOrFail($id);
             return view('admin.company.edit_school', compact('school'));
         } catch (\Exception $e) {
             return redirect()->route('admin.dashboard')->with('error', 'School not found.');
@@ -53,10 +53,10 @@ class AdminController extends Controller
                 'phone'             => 'required|string|min:10|max:20',
                 'country'           => 'required|string|max:100',
                 'address'           => 'nullable|string|max:500',
-                'logo'              => 'nullable|image|mimes:jpeg,jpg,png,gif|max:2048', // 2MB max
+                'logo'              => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:2048',
                 'expires_at'        => 'required|date|after:now',
                 'sections'          => 'nullable|array',
-                'sections.*'        => 'in:' . implode(',', array_keys(config('sections', []))),
+                'sections.*'        => 'exists:licenses,key',
             ], [
                 'expires_at.required'   => 'Please set an access expiry date.',
                 'expires_at.after'      => 'The expiry date must be in the future.',
@@ -98,8 +98,9 @@ class AdminController extends Controller
                 'address'  => $validatedData['address'],
                 'logo'     => $logoPath,
                 'expires_at'       => Carbon::parse($validatedData['expires_at']),
-                'allowed_sections' => array_values($validatedData['sections'] ?? []),
             ]);
+
+            $school->syncLicenseKeys($validatedData['sections'] ?? []);
 
             // Create user record with company_id and role
             $user = User::create([
@@ -188,7 +189,7 @@ class AdminController extends Controller
 
     public function getSchoolsDataTable(Request $request)
     {
-        $schools = Company::select(['id', 'name', 'email', 'phone', 'country', 'address', 'logo', 'created_at', 'expires_at', 'allowed_sections']);
+        $schools = Company::with('licenses')->select(['id', 'name', 'email', 'phone', 'country', 'address', 'logo', 'created_at', 'expires_at']);
 
         // Apply filters
         if ($request->filled('country')) {
@@ -219,12 +220,11 @@ class AdminController extends Controller
                 return '<span class="badge ' . $badge . '">' . $text . $row->expires_at->format('M d, Y H:i') . '</span>';
             })
             ->addColumn('sections', function ($row) {
-                $granted = array_intersect_key(config('sections', []), array_flip($row->allowed_sections ?? []));
-                if (empty($granted)) {
+                if ($row->licenses->isEmpty()) {
                     return '<span class="text-muted">None</span>';
                 }
-                return collect($granted)->map(function ($s) {
-                    return '<span class="badge bg-info text-dark me-1">' . e($s['label']) . '</span>';
+                return $row->licenses->map(function ($license) {
+                    return '<span class="badge bg-info text-dark me-1">' . e($license->label) . '</span>';
                 })->implode('');
             })
             ->editColumn('name', function ($row) {
@@ -312,7 +312,7 @@ class AdminController extends Controller
                 'logo'      => 'nullable|image|mimes:jpeg,jpg,png,gif|max:2048',
                 'expires_at' => 'required|date',
                 'sections'   => 'nullable|array',
-                'sections.*' => 'in:' . implode(',', array_keys(config('sections', []))),
+                'sections.*' => 'exists:licenses,key',
             ], [
                 'expires_at.required' => 'Please set an access expiry date.',
             ]);
@@ -339,8 +339,9 @@ class AdminController extends Controller
                 'address' => $validatedData['address'],
                 'logo' => $logoPath,
                 'expires_at' => Carbon::parse($validatedData['expires_at']),
-                'allowed_sections' => array_values($validatedData['sections'] ?? []),
             ]);
+
+            $school->syncLicenseKeys($validatedData['sections'] ?? []);
 
             // Update corresponding user record
             $school->user->update([

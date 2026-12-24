@@ -1,5 +1,5 @@
 @extends('admin.layout.master')
-@section('title', 'School Dashboard')
+@section('title', 'User Profile')
 @push('styles')
 @endpush
 @section('content')
@@ -14,7 +14,7 @@
                     <div class="ps-3">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb mb-0 p-0">
-                                <li class="breadcrumb-item"><a href="javascript:;"><i class='bx bx-home-alt'></i></a>
+                                <li class="breadcrumb-item"><a href="{{ route('school.dashboard') }}"><i class='bx bx-home-alt'></i></a>
                                 </li>
                                 <li class="breadcrumb-item active" aria-current="page">User Profile</li>
                             </ol>
@@ -30,7 +30,11 @@
                     <div class="alert alert-danger">{{ session('access_error') }}</div>
                 @endif
 
-                @php($__co = Auth::user()->company)
+                @php
+                    $__co = Auth::user()->company;
+                    $__co?->loadMissing('licenses');
+                    $__licenses = \App\Models\License::active()->get();
+                @endphp
                 @if ($__co)
                     <div class="card mb-3">
                         <div class="card-body">
@@ -43,15 +47,15 @@
                                 </p>
                             @endif
                             @if ($__co->isExpired())
-                                <div class="alert alert-warning">Your access has expired. Please contact the administrator to renew it.</div>
+                                <div class="alert alert-warning">Your license has expired. Please contact the administrator to renew it.</div>
                             @endif
                             <div class="d-flex flex-wrap gap-2">
-                                @forelse (config('sections') as $key => $section)
-                                    @if ($__co->hasSection($key) && !$__co->isExpired())
-                                        <a href="{{ url($section['url']) }}" class="btn btn-primary">{{ $section['label'] }}</a>
+                                @forelse ($__licenses as $license)
+                                    @if ($__co->hasSection($license->key) && !$__co->isExpired())
+                                        <a href="{{ url($license->url) }}" class="btn btn-primary">{{ $license->label }}</a>
                                     @else
                                         <button type="button" class="btn btn-outline-secondary" disabled>
-                                            <i class="bx bx-lock"></i> {{ $section['label'] }}
+                                            <i class="bx bx-lock"></i> {{ $license->label }}
                                         </button>
                                     @endif
                                 @empty

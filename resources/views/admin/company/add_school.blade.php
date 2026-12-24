@@ -45,16 +45,25 @@
         }
 
         /* Logo upload styles */
-        .logo-upload-container {
+        .logo-upload-wrap {
             position: relative;
             width: 120px;
             height: 120px;
             margin: 0 auto 20px;
+        }
+
+        .logo-upload-container {
+            display: block;
+            position: relative;
+            width: 120px;
+            height: 120px;
             border: 2px dashed #ddd;
             border-radius: 50%;
             overflow: hidden;
             cursor: pointer;
             transition: all 0.3s ease;
+            margin: 0;
+            background: #fff;
         }
 
         .logo-upload-container:hover {
@@ -66,20 +75,37 @@
             border: 2px solid #28a745;
         }
 
+        .logo-upload-container.has-error {
+            border: 2px solid #dc3545;
+            background-color: #fff5f5;
+        }
+
+        .logo-error {
+            display: none;
+            color: #dc3545;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
         .logo-preview {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: none;
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
         }
 
         .logo-preview.show {
-            display: block;
+            display: block !important;
         }
 
         .logo-placeholder {
-            width: 100%;
-            height: 100%;
+            position: absolute;
+            inset: 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -88,6 +114,7 @@
             font-size: 14px;
             text-align: center;
             padding: 10px;
+            pointer-events: none;
         }
 
         .logo-placeholder i {
@@ -101,8 +128,8 @@
 
         .logo-remove {
             position: absolute;
-            top: -5px;
-            right: -5px;
+            top: -4px;
+            right: -4px;
             background: #dc3545;
             color: white;
             border: none;
@@ -114,7 +141,7 @@
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            z-index: 10;
+            z-index: 11;
         }
 
         .logo-remove.show {
@@ -126,7 +153,12 @@
         }
 
         #logo {
-            display: none;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
         }
 
         .logo-upload-text {
@@ -210,19 +242,22 @@
                                     <div class="col-12">
                                         <label class="form-label">School Logo</label>
                                         <div class="logo-upload-text">Click to upload school logo (optional)</div>
-                                        <div class="logo-upload-container" onclick="document.getElementById('logo').click()">
-                                            <img id="logoPreview" class="logo-preview" alt="Logo Preview">
-                                            <div class="logo-placeholder" id="logoPlaceholder">
-                                                <i class="bx bx-image-add"></i>
-                                                <span>Upload Logo</span>
+                                        <div class="logo-upload-wrap">
+                                            <div class="logo-upload-container" id="logoPicker" role="button" tabindex="0">
+                                                <img id="logoPreview" class="logo-preview" alt="Logo Preview">
+                                                <span class="logo-placeholder" id="logoPlaceholder">
+                                                    <i class="bx bx-image-add"></i>
+                                                    <span>Upload Logo</span>
+                                                </span>
                                             </div>
-                                            <button type="button" class="logo-remove" id="logoRemove" onclick="removeLogo(event)">
+                                            <input type="file" name="logo" id="logo" accept=".jpg,.jpeg,.png,.gif,.webp,image/*">
+                                            <button type="button" class="logo-remove" id="logoRemove" aria-label="Remove logo">
                                                 <i class="bx bx-x"></i>
                                             </button>
                                         </div>
-                                        <input type="file" name="logo" id="logo" accept="image/jpeg,image/jpg,image/png,image/gif" onchange="previewLogo(this)">
+                                        <div id="logoError" class="logo-error" role="alert"></div>
                                         <div class="text-center mt-2">
-                                            <small class="text-muted">Accepted formats: JPEG, PNG, GIF (Max: 2MB)</small>
+                                            <small class="text-muted">Accepted formats: JPEG, PNG, GIF, WEBP (Max: 2MB)</small>
                                         </div>
                                     </div>
 
@@ -322,5 +357,5 @@
 
     
 
-    <script src="{{ asset('assets/customjs/add_school.js') }}"></script>
+    <script src="{{ asset('assets/customjs/add_school.js') }}?v={{ filemtime(public_path('assets/customjs/add_school.js')) }}"></script>
 @endpush

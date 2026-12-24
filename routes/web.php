@@ -51,7 +51,7 @@ Route::get('/', function () {
         case 1:
             return redirect('/admin/dashboard');
         case 2:
-            return redirect('/school/profile');
+            return redirect('/school/dashboard');
         default:
             Auth::logout();
             return redirect('/login')->with('error', 'Invalid user role');
@@ -94,6 +94,10 @@ Route::middleware(['auth', 'role:1'])->group(function () {
 
 // School Admin routes (role_id = 2) 
 Route::middleware(['auth', 'role:2'])->group(function () {
+    Route::get('/school/dashboard', function () {
+        return view('school.dashboard');
+    })->name('school.dashboard');
+
     Route::get('/school/profile', function () {
         return view('school.profile');
     })->name('school.profile');

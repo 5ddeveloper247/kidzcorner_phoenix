@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\License;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,13 +28,14 @@ class CheckSectionAccess
         }
 
         $company = $user->company;
-        $label = config("sections.$section.label", $section);
+        $company?->loadMissing('licenses');
+        $label = License::query()->where('key', $section)->value('label') ?? $section;
 
         $message = null;
         if (!$company) {
             $message = 'Your account is not linked to a school.';
         } elseif ($company->isExpired()) {
-            $message = 'Your access has expired. Please contact the administrator to renew it.';
+            $message = 'Your license has expired. Please contact the administrator to renew it.';
         } elseif (!$company->hasSection($section)) {
             $message = "Your school has not been granted access to {$label}.";
         }
@@ -46,6 +48,6 @@ class CheckSectionAccess
             abort(403, $message);
         }
 
-        return redirect()->route('school.profile')->with('access_error', $message);
+        return redirect()->route('school.dashboard')->with('access_error', $message);
     }
 }

@@ -13,8 +13,13 @@ $(document).ready(function() {
     }, "Password must contain at least one special character (!@#$%^&*()_+-=[]{}|;':\",./<>?)");
 
 function initializeAddSchoolForm() {
+    $.validator.addMethod("filesize", function(value, element, param) {
+        return this.optional(element) || (element.files[0] && element.files[0].size <= param);
+    }, "File size must be less than {0} bytes");
+
     // Initialize jQuery Validation for Add School Form
     $("#schoolForm").validate({
+        ignore: ':hidden:not(#logo)',
         rules: {
             name: { required: true, minlength: 2, maxlength: 255 },
             email: { required: true, email: true, maxlength: 255 },
@@ -24,7 +29,7 @@ function initializeAddSchoolForm() {
             country: { required: true },
             logo: { 
                 required: false, 
-                extension: "jpg|jpeg|png|gif",
+                extension: "jpg|jpeg|png|gif|webp",
                 filesize: 2097152 // 2MB in bytes
             }
         },
@@ -57,7 +62,7 @@ function initializeAddSchoolForm() {
             },
             country: { required: "Please select a country" },
             logo: {
-                extension: "Please select a valid image file (JPG, JPEG, PNG, GIF)",
+                extension: "Please select a valid image file (JPG, JPEG, PNG, GIF, WEBP)",
                 filesize: "Logo file size must be less than 2MB"
             }
         },
@@ -67,7 +72,8 @@ function initializeAddSchoolForm() {
             if (element.closest('.password-field').length) {
                 error.insertAfter(element.closest('.password-field'));
             } else if (element.attr('name') === 'logo') {
-                error.insertAfter(element.siblings('.text-center').last());
+                $('#logoError').empty().append(error).show();
+                $('.logo-upload-container').addClass('has-error');
             } else {
                 error.insertAfter(element);
             }
@@ -87,58 +93,45 @@ function initializeAddSchoolForm() {
         }
     });
 
-    // Add custom validation methods
-    $.validator.addMethod("filesize", function(value, element, param) {
-        return this.optional(element) || (element.files[0] && element.files[0].size <= param);
-    }, "File size must be less than {0} bytes");
-
     // Reset form validation when reset button is clicked
     $('button[type="reset"]').click(function(e) {
         e.preventDefault();
         resetSchoolForm();
     });
 
-    // Logo file input change handler with validation
-    $('#logo').on('change', function() {
-        const file = this.files[0];
-        if (file) {
-            // Validate file type
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-            if (!allowedTypes.includes(file.type)) {
-                showLogoError('Please select a valid image file (JPG, JPEG, PNG, GIF)');
-                removeLogo();
-                return;
-            }
-
-            // Validate file size (2MB)
-            if (file.size > 2097152) {
-                showLogoError('Logo file size must be less than 2MB');
-                removeLogo();
-                return;
-            }
-
-            // Clear any previous logo errors
-            clearLogoError();
-        }
-    });
+    bindLogoPicker();
 }
 
-// Show logo validation error
 function showLogoError(message) {
-    clearLogoError();
-    const errorDiv = $('<div class="error">' + message + '</div>');
-    $('.logo-upload-container').parent().append(errorDiv);
+    const box = document.getElementById('logoError');
+    if (box) {
+        box.textContent = message;
+        box.style.display = 'block';
+    }
+    $('.logo-upload-container').addClass('has-error');
+    if (typeof toastr !== 'undefined') {
+        toastr.error(message, 'Logo');
+    }
 }
 
-// Clear logo validation error
 function clearLogoError() {
-    $('.logo-upload-container').parent().find('.error').remove();
+    const box = document.getElementById('logoError');
+    if (box) {
+        box.textContent = '';
+        box.style.display = 'none';
+    }
+    $('.logo-upload-container').removeClass('has-error');
+    $('#logo').removeClass('error is-invalid');
 }
 
 // Submit school form using AJAX function
 function submitSchoolForm() {
     const form = $('#schoolForm');
     const formData = new FormData(form[0]);
+    const logoInput = document.getElementById('logo');
+    if (logoInput && logoInput.files && logoInput.files[0]) {
+        formData.set('logo', logoInput.files[0]);
+    }
     const url = form.attr('action');
     
     // Clear previous validation errors
@@ -233,28 +226,54 @@ function clearValidationErrors() {
     clearLogoError();
 }
 
-// Remove logo function (global scope for onclick)
-function removeLogo(event) {
-    if (event) {
-        event.stopPropagation(); // Prevent triggering the file input
+function bindLogoPicker() {
+    const picker = document.getElementById('logoPicker');
+    const fileInput = document.getElementById('logo');
+    const removeBtn = document.getElementById('logoRemove');
+
+    if (picker && fileInput) {
+        picker.addEventListener('click', function() {
+            fileInput.click();
+        });
+        picker.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInput.click();
+            }
+        });
+        fileInput.addEventListener('change', function() {
+            previewLogo(this);
+        });
     }
-    
+
+    if (removeBtn) {
+        removeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            removeLogo(e);
+        });
+    }
+}
+
+function resetLogoPreview() {
     const preview = document.getElementById('logoPreview');
     const placeholder = document.getElementById('logoPlaceholder');
     const removeBtn = document.getElementById('logoRemove');
     const container = document.querySelector('.logo-upload-container');
     const fileInput = document.getElementById('logo');
-    
-    // Reset everything
+
     if (preview) {
         preview.src = '';
         preview.classList.remove('show');
+        preview.style.display = 'none';
     }
     if (placeholder) {
         placeholder.classList.remove('hide');
+        placeholder.style.display = '';
     }
     if (removeBtn) {
         removeBtn.classList.remove('show');
+        removeBtn.style.display = 'none';
     }
     if (container) {
         container.classList.remove('has-image');
@@ -262,58 +281,89 @@ function removeLogo(event) {
     if (fileInput) {
         fileInput.value = '';
     }
-    
-    // Clear any validation errors for logo
+}
+
+function removeLogo(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    resetLogoPreview();
     clearLogoError();
 }
 
 // Preview logo function (global scope for onchange)
+function getLogoExtension(file) {
+    const name = (file.name || '').toLowerCase();
+    const match = name.match(/\.([a-z0-9]+)$/);
+    return match ? match[1] : '';
+}
+
+function isAllowedLogoFile(file) {
+    const ext = getLogoExtension(file);
+    return ['jpg', 'jpeg', 'png', 'gif', 'webp'].indexOf(ext) !== -1;
+}
+
+function rejectLogo(message) {
+    resetLogoPreview();
+    showLogoError(message);
+}
+
 function previewLogo(input) {
     const preview = document.getElementById('logoPreview');
     const placeholder = document.getElementById('logoPlaceholder');
     const removeBtn = document.getElementById('logoRemove');
-    const container = input.closest('.logo-upload-container') || document.querySelector('.logo-upload-container');
-    
-    if (input.files && input.files[0]) {
-        const file = input.files[0];
-        
-        // Validate file before preview
-        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-        if (!allowedTypes.includes(file.type)) {
-            showLogoError('Please select a valid image file (JPG, JPEG, PNG, GIF)');
-            removeLogo();
-            return;
-        }
+    const container = document.querySelector('.logo-upload-container');
 
-        if (file.size > 2097152) { // 2MB
-            showLogoError('Logo file size must be less than 2MB');
-            removeLogo();
-            return;
-        }
-
-        const reader = new FileReader();
-        
-        reader.onload = function(e) {
-            if (preview) {
-                preview.src = e.target.result;
-                preview.classList.add('show');
-            }
-            if (placeholder) {
-                placeholder.classList.add('hide');
-            }
-            if (removeBtn) {
-                removeBtn.classList.add('show');
-            }
-            if (container) {
-                container.classList.add('has-image');
-            }
-            
-            // Clear any previous logo errors
-            clearLogoError();
-        };
-        
-        reader.readAsDataURL(file);
+    if (!input.files || !input.files[0]) {
+        return;
     }
+
+    const file = input.files[0];
+    const ext = getLogoExtension(file);
+    const sizeMb = (file.size / 1048576).toFixed(2);
+
+    if (!isAllowedLogoFile(file)) {
+        const shownExt = ext ? ext.toUpperCase() : 'unknown';
+        rejectLogo('This file type (.' + shownExt + ') is not allowed. Please upload JPG, JPEG, PNG, GIF or WEBP.');
+        return;
+    }
+
+    if (file.size > 2097152) {
+        rejectLogo('This image is too large (' + sizeMb + ' MB). Maximum allowed size is 2 MB.');
+        return;
+    }
+
+    if (!file.size) {
+        rejectLogo('This file is empty. Please choose another image.');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        if (preview) {
+            preview.src = e.target.result;
+            preview.classList.add('show');
+            preview.style.display = 'block';
+        }
+        if (placeholder) {
+            placeholder.classList.add('hide');
+            placeholder.style.display = 'none';
+        }
+        if (removeBtn) {
+            removeBtn.classList.add('show');
+            removeBtn.style.display = 'flex';
+        }
+        if (container) {
+            container.classList.remove('has-error');
+            container.classList.add('has-image');
+        }
+        clearLogoError();
+    };
+    reader.onerror = function() {
+        rejectLogo('Could not read the selected image. Please try another file.');
+    };
+    reader.readAsDataURL(file);
 }
 
 // Password visibility toggle function

@@ -1,6 +1,7 @@
-{{-- Expiry + section access fields. Optional: $school (Company) when editing. --}}
+{{-- Expiry + license access fields. Optional: $school (Company) when editing. --}}
 @php
-    $currentSections = old('sections', isset($school) ? ($school->allowed_sections ?? []) : []);
+    $licenses = \App\Models\License::active()->get();
+    $currentSections = old('sections', isset($school) ? $school->licenses->pluck('key')->all() : []);
     $currentExpiry = old('expires_at', isset($school) && $school->expires_at ? $school->expires_at->format('Y-m-d\TH:i') : '');
 @endphp
 
@@ -12,13 +13,13 @@
 </div>
 
 <div class="col-12">
-    <label class="form-label d-block">Sections this school can access</label>
+    <label class="form-label d-block">Licenses this school can access</label>
     <div class="d-flex flex-wrap gap-4">
-        @foreach (config('sections') as $key => $section)
+        @foreach ($licenses as $license)
             <div class="form-check">
-                <input class="form-check-input" type="checkbox" name="sections[]" id="section_{{ $key }}"
-                    value="{{ $key }}" {{ in_array($key, $currentSections, true) ? 'checked' : '' }}>
-                <label class="form-check-label" for="section_{{ $key }}">{{ $section['label'] }}</label>
+                <input class="form-check-input" type="checkbox" name="sections[]" id="section_{{ $license->key }}"
+                    value="{{ $license->key }}" {{ in_array($license->key, $currentSections, true) ? 'checked' : '' }}>
+                <label class="form-check-label" for="section_{{ $license->key }}">{{ $license->label }}</label>
             </div>
         @endforeach
     </div>

@@ -199,8 +199,8 @@ class AuthController extends Controller
         switch ($user->role_id) {
             case 1: // SuperAdmin
                 return route('admin.dashboard');
-            case 2: // Admin
-                return route('school.profile');
+            case 2: // School Admin
+                return route('school.dashboard');
             default:
                 return route('dashboard');
         }

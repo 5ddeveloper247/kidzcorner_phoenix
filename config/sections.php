@@ -2,11 +2,11 @@
 
 /*
 |--------------------------------------------------------------------------
-| Accessible content sections
+| Accessible content sections (legacy reference)
 |--------------------------------------------------------------------------
-| Each key is stored in companies.allowed_sections. The super admin picks
-| which of these a school can open. To add a new section, add an entry here
-| and wrap its routes in the `section:<key>` middleware.
+| Live licenses are stored in the `licenses` table and assigned to schools
+| via `company_license`. Keep route middleware keys (`section:micet`) in
+| sync with `licenses.key` when adding a pack.
 */
 
 return [

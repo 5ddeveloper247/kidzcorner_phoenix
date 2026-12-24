@@ -16,6 +16,11 @@ function SendAjaxRequestToServer(
         url: url,
         data: data,
         dataType: dataType,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') || ''
+        },
         beforeSend: function (response) {
             if (spinner_button != '') {
                 $(spinner_button).toggle();
@@ -46,6 +51,14 @@ function SendAjaxRequestToServer(
           
             if (xhr.status === 422) {
                 let responseJSON = JSON.parse(xhr.responseText);
+                if (typeof callBack === "function") {
+                    callBack({
+                        success: false,
+                        message: responseJSON.message || 'Validation failed',
+                        errors: responseJSON.errors || {}
+                    });
+                    return;
+                }
                 $.each(responseJSON.errors, function (key, val) {
                     toastr.error(val[0], 'Error');
                     $("#" + key).addClass('is-invalid');

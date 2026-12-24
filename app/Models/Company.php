@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Company extends Model
@@ -28,6 +29,11 @@ class Company extends Model
         return $this->hasOne(User::class, 'company_id');
     }
 
+    public function licenses(): BelongsToMany
+    {
+        return $this->belongsToMany(License::class, 'company_license')->withTimestamps();
+    }
+
     /** True once the expiry moment has passed. No expiry date means never expired. */
     public function isExpired(): bool
     {
@@ -46,12 +52,32 @@ class Company extends Model
 
     public function hasSection(string $key): bool
     {
-        return in_array($key, $this->allowed_sections ?? [], true);
+        if ($this->relationLoaded('licenses')) {
+            return $this->licenses->contains(fn (License $license) => $license->key === $key);
+        }
+
+        return $this->licenses()->where('licenses.key', $key)->exists();
     }
 
-    /** Sections this school was granted, as [key => config entry]. */
+    public function syncLicenseKeys(array $keys): void
+    {
+        $ids = License::query()->whereIn('key', $keys)->pluck('id');
+        $this->licenses()->sync($ids);
+        $this->forceFill(['allowed_sections' => array_values($keys)])->save();
+    }
+
+    /** Sections this school was granted, as [key => label/url]. */
     public function grantedSections(): array
     {
-        return array_intersect_key(config('sections', []), array_flip($this->allowed_sections ?? []));
+        $this->loadMissing('licenses');
+
+        return $this->licenses
+            ->mapWithKeys(fn (License $license) => [
+                $license->key => [
+                    'label' => $license->label,
+                    'url'   => $license->url,
+                ],
+            ])
+            ->all();
     }
 }

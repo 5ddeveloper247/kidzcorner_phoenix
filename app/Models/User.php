@@ -62,4 +62,22 @@ class User extends Authenticatable
     {
         return $this->role && $this->role->name === 'Admin';
     }
+
+    public function displayName(): string
+    {
+        if ((int) $this->role_id === 2 && $this->company?->name) {
+            return $this->company->name;
+        }
+
+        return $this->name ?: ($this->email ?? '');
+    }
+
+    public function displayRole(): string
+    {
+        return match ((int) $this->role_id) {
+            1 => 'Super Admin',
+            2 => 'School',
+            default => $this->role?->name ?? '',
+        };
+    }
 }
